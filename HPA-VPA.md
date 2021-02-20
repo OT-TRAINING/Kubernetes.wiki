@@ -161,10 +161,10 @@ spec:
     containerPolicies:
       - containerName: '*'
         minAllowed:
-          cpu: 100m
+          cpu: 250m
           memory: 50Mi
         maxAllowed:
-          cpu: 1
+          cpu: 500m
           memory: 500Mi
         controlledResources: ["cpu", "memory"]
 ```
