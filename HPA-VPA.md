@@ -9,7 +9,17 @@ https://github.com/OT-SIMULATOR-KIT/SchedulerSimulator/tree/sandy
 [[images/scaling.png]]
 
 
-2.a  Base work
+2. Base work
+
+2.a install kubectl by following
+https://kubernetes.io/docs/tasks/tools/install-kubectl/
+
+2.b
+copy the content of  following link 
+https://ctxt.io/2/AACgThTKFw
+to "~/.kube/config"
+
+create ns
 Start by creating your team's namespace by
 ```
 kubectl create ns TEAM-NAME
@@ -18,7 +28,7 @@ kubectl create ns TEAM-NAME
 [[images/ns.png]]
 
 
-2.b
+2.c
  Copy the below code to a file php-apache.yaml and apply it by
 ```
 kubectl -n TEAM-NAME apply -f php-apache.yaml
@@ -64,7 +74,9 @@ spec:
     run: php-apache
 
 ```
-2.c Run the following command to verify the deployment
+
+2.d Run the following command to verify the deployment
+
 ```
 kubectl -n TEAM-NAME get pods
 kubectl -n TEAM-NAME get deployment
