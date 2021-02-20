@@ -17,205 +17,8 @@ kubectl create ns TEAM-NAME
 
 [[images/ns.png]]
 
-2.b 
- To get the mertices and use hpa or vpa we need to deploy metric server
 
-Copy the code below and save it in a file metric-server.yaml
-If metric-server is already installed kindly skip this step
-
-```
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: system:aggregated-metrics-reader
-  labels:
-    rbac.authorization.k8s.io/aggregate-to-view: "true"
-    rbac.authorization.k8s.io/aggregate-to-edit: "true"
-    rbac.authorization.k8s.io/aggregate-to-admin: "true"
-rules:
-- apiGroups: ["metrics.k8s.io"]
-  resources: ["pods", "nodes"]
-  verbs: ["get", "list", "watch"]
----
-apiVersion: rbac.authorization.k8s.io/v1beta1
-kind: ClusterRoleBinding
-metadata:
-  name: metrics-server:system:auth-delegator
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: system:auth-delegator
-subjects:
-- kind: ServiceAccount
-  name: metrics-server
-  namespace: kube-system
----
-apiVersion: rbac.authorization.k8s.io/v1beta1
-kind: RoleBinding
-metadata:
-  name: metrics-server-auth-reader
-  namespace: kube-system
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: Role
-  name: extension-apiserver-authentication-reader
-subjects:
-- kind: ServiceAccount
-  name: metrics-server
-  namespace: kube-system
----
-apiVersion: apiregistration.k8s.io/v1beta1
-kind: APIService
-metadata:
-  name: v1beta1.metrics.k8s.io
-spec:
-  service:
-    name: metrics-server
-    namespace: kube-system
-  group: metrics.k8s.io
-  version: v1beta1
-  insecureSkipTLSVerify: true
-  groupPriorityMinimum: 100
-  versionPriority: 100
----
-kind: ClusterRoleBinding
-apiVersion: rbac.authorization.k8s.io/v1
-metadata:
-  name: system:kubelet-api-admin
-  annotations:
-    rbac.authorization.kubernetes.io/autoupdate: "true"
-  labels:
-    kubernetes.io/bootstrapping: rbac-defaults
-subjects:
-- kind: User
-  name: kubelet-api
-  apiGroup: rbac.authorization.k8s.io
-roleRef:
-  kind: ClusterRole
-  name: system:kubelet-api-admin
-  apiGroup: rbac.authorization.k8s.io
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: view-resource-metrics
-rules:
-- apiGroups:
-    - metrics.k8s.io
-  resources:
-    - pods
-    - nodes
-  verbs:
-    - get
-    - list
-    - watch
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: view-resource-metrics
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: view-resource-metrics
-subjects:
-  - apiGroup: rbac.authorization.k8s.io
-    kind: User
-    name: system:anonymous
-
----
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: metrics-server
-  namespace: kube-system
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: metrics-server
-  namespace: kube-system
-  labels:
-    k8s-app: metrics-server
-spec:
-  selector:
-    matchLabels:
-      k8s-app: metrics-server
-  template:
-    metadata:
-      name: metrics-server
-      labels:
-        k8s-app: metrics-server
-    spec:
-      serviceAccountName: metrics-server
-      volumes:
-      # mount in tmp so we can safely use from-scratch images and/or read-only containers
-      - name: tmp-dir
-        emptyDir: {}
-      containers:
-      - name: metrics-server
-        image: k8s.gcr.io/metrics-server-amd64:v0.3.1
-        imagePullPolicy: Always
-        command:
-        - /metrics-server
-        - --kubelet-preferred-address-types=InternalIP,Hostname,ExternalIP
-        - --kubelet-insecure-tls
-        volumeMounts:
-        - name: tmp-dir
-          mountPath: /tmp
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: metrics-server
-  namespace: kube-system
-  labels:
-    kubernetes.io/name: "Metrics-server"
-    kubernetes.io/cluster-service: "true"
-spec:
-  selector:
-    k8s-app: metrics-server
-  ports:
-  - port: 443
-    protocol: TCP
-    targetPort: 443
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: system:metrics-server
-rules:
-- apiGroups:
-  - ""
-  resources:
-  - pods
-  - nodes
-  - nodes/stats
-  - namespaces
-  verbs:
-  - get
-  - list
-  - watch
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: system:metrics-server
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: system:metrics-server
-subjects:
-- kind: ServiceAccount
-  name: metrics-server
-  namespace: kube-system
-```
-Run 
-kubectl apply -f metric-server.yaml
-
-
-3.a 
+2.b
  Copy the below code to a file php-apache.yaml and apply it by
 ```
 kubectl -n TEAM-NAME apply -f php-apache.yaml
@@ -261,14 +64,14 @@ spec:
     run: php-apache
 
 ```
-3.b Run the following command to verify the deployment
+2.c Run the following command to verify the deployment
 ```
 kubectl -n TEAM-NAME get pods
 kubectl -n TEAM-NAME get deployment
 kubectl -n TEAM-NAME get service
 ```
 
-3.c HPA
+3.a HPA
 To create HPA with CPU utilization of 70%
 
 ```
@@ -325,17 +128,7 @@ kubectl -n TEAM-NAME delete -f hpa.yaml
 [[images/image (12).png]]
 
 
-4.a VPA base work
- Clone the code from the repo
-```
-https://github.com/kubernetes/autoscaler.git
-cd vertical-pod-autoscaler/
-sudo bash ./hack/vpa-up.sh
-
-```
-
-
-4b. applying VPA
+4.a applying VPA
 
 Copy the paste the code and name it as vpa. yaml
 
@@ -375,7 +168,7 @@ kubectl -n TEAM-NAME apply -f vpa.yaml
 Describe VPA
 [[images/image (15).png]]
 
-4.c To test the load we run the following command
+4.b To test the load we run the following command
 
 `kubectl -n TEAM-NAME run -i --tty load-generator --rm --image=busybox --restart=Never -- /bin/sh -c "while sleep 0.01; do wget -q -O- http://php-apache; done"`
 
@@ -388,6 +181,7 @@ Here you will see that I have given the CPU request of 100m and it's suing 800m 
 
 [[images/image (9).png]]
 
+4.c cleanup 
 To delete the VPA
 Run the Following command
 
