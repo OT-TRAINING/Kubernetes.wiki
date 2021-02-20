@@ -9,7 +9,7 @@ https://github.com/OT-SIMULATOR-KIT/SchedulerSimulator/tree/sandy
 [[images/scaling.png]]
 
 
-2.  Base work
+2.a  Base work
 Start by creating your team's namespace by
 ```
 kubectl create ns TEAM-NAME
@@ -17,7 +17,7 @@ kubectl create ns TEAM-NAME
 
 [[images/ns.png]]
 
-
+2.b 
  To get the mertices and use hpa or vpa we need to deploy metric server
 
 Copy the code below and save it in a file metric-server.yaml
@@ -215,7 +215,60 @@ Run
 kubectl apply -f metric-server.yaml
 
 
-3.a HPA
+3.a 
+ Copy the below code to a file php-apache.yaml and apply it by
+```
+kubectl apply -f php-apache.yaml
+```
+
+it will create a deployment and a service
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-apache
+spec:
+  selector:
+    matchLabels:
+      run: php-apache
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        run: php-apache
+    spec:
+      containers:
+      - name: php-apache
+        image: k8s.gcr.io/hpa-example
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            cpu: 500m
+          requests:
+            cpu: 200m
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: php-apache
+  labels:
+    run: php-apache
+spec:
+  ports:
+  - port: 80
+  selector:
+    run: php-apache
+
+```
+3.b Run the following command to verify the deployment
+```
+kubectl get pods
+kubectl get deployment
+kubectl get service
+```
+
+3.c HPA
 To create HPA with CPU utilization of 70%
 
 ```
