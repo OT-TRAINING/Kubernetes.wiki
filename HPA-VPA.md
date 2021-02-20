@@ -149,6 +149,8 @@ kubectl -n TEAM-NAME delete -f hpa.yaml
 ```
 [[images/image (12).png]]
 
+4 VPA
+Note: Remember to delete HPA before continuing. HPA and VPA should not be configured together on same resource.
 
 4.a applying VPA
 
