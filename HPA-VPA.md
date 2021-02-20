@@ -144,7 +144,7 @@ spec:
   targetRef:
     apiVersion: "apps/v1"
     kind: Deployment
-    name: hamster
+    name: php-apache
   resourcePolicy:
     containerPolicies:
       - containerName: '*'
