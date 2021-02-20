@@ -1,7 +1,8 @@
 Welcome to the Kubernetes wiki!
 
 
-1. Raise a PR in the following branch with the code to scale the docker container
+1. Simulate HPA using docker.
+Raise a PR in the following branch with the code to scale the docker container
 ```
 https://github.com/OT-SIMULATOR-KIT/SchedulerSimulator/tree/sandy
 ```
