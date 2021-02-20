@@ -218,7 +218,7 @@ kubectl apply -f metric-server.yaml
 3.a 
  Copy the below code to a file php-apache.yaml and apply it by
 ```
-kubectl apply -f php-apache.yaml
+kubectl -n TEAM-NAME apply -f php-apache.yaml
 ```
 
 it will create a deployment and a service
@@ -263,9 +263,9 @@ spec:
 ```
 3.b Run the following command to verify the deployment
 ```
-kubectl get pods
-kubectl get deployment
-kubectl get service
+kubectl -n TEAM-NAME get pods
+kubectl -n TEAM-NAME get deployment
+kubectl -n TEAM-NAME get service
 ```
 
 3.c HPA
