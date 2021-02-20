@@ -217,8 +217,11 @@ kubectl apply -f metric-server.yaml
 
 3.a HPA
 To create HPA with CPU utilization of 70%
-TEAM-NAME
+
+```
 kubectl -n TEAM-NAME apply -f hpa.yaml
+```
+
 
 ```
 apiVersion: autoscaling/v2beta2
