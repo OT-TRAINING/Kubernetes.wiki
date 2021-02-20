@@ -127,6 +127,9 @@ kubectl -n TEAM-NAME delete -f hpa.yaml
 
 [[images/image (12).png]]
 
+```
+kubectl -n TEAM-NAME delete pods load-generator
+```
 
 4.a applying VPA
 
