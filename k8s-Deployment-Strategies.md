@@ -33,8 +33,18 @@ helm install grafana\
 kubectl get pods -n monitoring
 ```
 **6. For viewing the grafana dashboard**
+
 ```
 minikube service grafana -n monitoring
 ```
-     > Setup your account according to your preference
+     > Setup your account according to your preference.
+
+**7. Inside Grafana you have to configure Prometheus as its data sources so for that you need to follow the below steps:**
+```
+Name: prometheus
+Type: Prometheus
+Url: http://prometheus-server
+Access: Server
+```
+
 ## 1. Recreate
