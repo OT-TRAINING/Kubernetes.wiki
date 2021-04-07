@@ -47,4 +47,6 @@ Url: http://prometheus-server
 Access: Server
 ```
 
-## 1. Recreate
+## 1. Recreate Deployment
+
+
