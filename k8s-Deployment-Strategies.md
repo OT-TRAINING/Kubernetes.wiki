@@ -37,7 +37,7 @@ kubectl get pods -n monitoring
 ```
 minikube service grafana -n monitoring
 ```
-     > Setup your account according to your preference.
+ Setup your account according to your preference.
 
 **7. Inside Grafana you have to configure Prometheus as its data sources so for that you need to follow the below steps:**
 ```
