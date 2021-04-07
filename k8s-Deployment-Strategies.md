@@ -1,0 +1,33 @@
+# Kubernetes Deployment Strategies LAB
+## >  Prerequisites
+* Minikube (if you don't have any cloud access)
+* helm (version 3 and above)
+Before performing direct deployments first we will set up Prometheus and grafana so that we can monitor what's happening as well as from visuals we will be having a clear idea of Deployment Strategies.
+**1. Add helm table repo**
+```
+helm repo add stable https://charts.helm.sh/stable
+```
+**2. Create a namespace**
+```
+kubectl create ns monitoring
+```
+**3. Install Prometheus**
+```
+helm install prometheus\
+    --namespace=monitoring \
+    stable/prometheus
+``` 
+**4. Install Grafana**
+```
+helm install grafana\
+    --namespace=monitoring \
+    --set=adminUser=admin \
+    --set=adminPassword=admin \
+    --set=service.type=NodePort \
+    stable/grafana
+```
+**5. See the Pods are running or not**
+```
+kubectl get pods -n monitoring
+```
+## 1. Recreate
