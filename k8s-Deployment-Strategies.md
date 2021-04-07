@@ -32,4 +32,9 @@ helm install grafana\
 ```
 kubectl get pods -n monitoring
 ```
+**6. For viewing the grafana dashboard**
+```
+minikube service grafana -n monitoring
+```
+     * Setup your account according to your preference
 ## 1. Recreate
