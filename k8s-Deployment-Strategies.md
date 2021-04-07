@@ -36,5 +36,5 @@ kubectl get pods -n monitoring
 ```
 minikube service grafana -n monitoring
 ```
-     * Setup your account according to your preference
+     > Setup your account according to your preference
 ## 1. Recreate
