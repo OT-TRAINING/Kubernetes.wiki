@@ -147,6 +147,8 @@ $ curl $(minikube service my-app --url)
 $ service=$(minikube service my-app --url)
 $ while sleep 0.1; do curl "$service"; done
 ```
+* See the visuals in grafana as they will be start getting generated for version 1.
+
 * After 1 minute or 40 seconds apply the second YAML file (app-v2.yaml)
 
 ```
@@ -199,3 +201,25 @@ spec:
           periodSeconds: 5
 
 ```
+* Now see the pods are running or not
+
+```
+$ kubectl get pods
+```
+
+* if the pods are up and running test the deployment is successful or not
+
+```
+$ curl $(minikube service my-app --url)
+```
+
+* Test the deployment progress by hitting  a URL loop
+```
+$ service=$(minikube service my-app --url)
+$ while sleep 0.1; do curl "$service"; done
+```
+* See the visuals in grafana as they will be start getting generated for version 2.
+
+> from the visuals you will see a small downtime when switching the application from version(v1) to v2.
+
+
