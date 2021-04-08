@@ -7,7 +7,6 @@ First, you need to apply the below deployment and along with that go to your gra
 * Query
 ```
 sum(http_requests_total{app="my-app"}) by (version)
-
 ```
 
 * Save the below YAML with the name app-v1.yaml and then apply it
