@@ -53,7 +53,14 @@ Save and test the connection established in grafana.
 
 We will work with 2 deployment files with different application versions (V1 & V2)
 
-First, you need to apply the below deployment.
+First, you need to apply the below deployment and along with that go to your grafana dashboard add a panel to see the visuals of your deployment in progress and for edit the panel select visualization as bar graph and use the below query to see all the deployment strategies one by one.
+
+* Query
+```
+sum(http_requests_total{app="my-app"}) by (version)
+
+```
+
 * app-v1.yaml
 ```
 apiVersion: apps/v1
