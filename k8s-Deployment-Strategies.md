@@ -47,6 +47,9 @@ Url: http://prometheus-server
 Access: Server
 ```
 
+Save and test the connection established in grafana.
+
 ## 1. Recreate Deployment
+
 
 
