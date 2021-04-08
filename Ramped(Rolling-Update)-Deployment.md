@@ -93,6 +93,7 @@ $ while sleep 0.1; do curl "$service"; done
 * See the visuals in grafana as they will be start getting generated for version 1.
 
 * After 1 minute or 40 seconds apply the second YAML file (app-v2.yaml)
+`$ kubectl apply -f app-v2.yaml`
 
 ```
 apiVersion: apps/v1
