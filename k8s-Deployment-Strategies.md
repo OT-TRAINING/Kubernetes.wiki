@@ -7,21 +7,21 @@ Before performing direct deployments first we will set up Prometheus and grafana
 
 **1. Add helm table repo**
 ```
-helm repo add stable https://charts.helm.sh/stable
+$ helm repo add stable https://charts.helm.sh/stable
 ```
 **2. Create a namespace**
 ```
-kubectl create ns monitoring
+$ kubectl create ns monitoring
 ```
 **3. Install Prometheus**
 ```
-helm install prometheus\
+$ helm install prometheus\
     --namespace=monitoring \
     stable/prometheus
 ``` 
 **4. Install Grafana**
 ```
-helm install grafana\
+$ helm install grafana\
     --namespace=monitoring \
     --set=adminUser=admin \
     --set=adminPassword=admin \
@@ -30,12 +30,12 @@ helm install grafana\
 ```
 **5. See the Pods are running or not**
 ```
-kubectl get pods -n monitoring
+$ kubectl get pods -n monitoring
 ```
 **6. For viewing the grafana dashboard**
 
 ```
-minikube service grafana -n monitoring
+$ minikube service grafana -n monitoring
 ```
  Setup your account according to your preference.
 
@@ -120,4 +120,20 @@ spec:
     app: my-app
 
 ```
+* Now see the pods are running or not
 
+```
+$ kubectl get pods
+```
+
+* if the pods are up and running test the deployment is successful or not
+
+```
+$ curl $(minikube service my-app --url)
+```
+
+* Test the deployment progress by hitting  a URL loop
+```
+$ service=$(minikube service my-app --url)
+$ while sleep 0.1; do curl "$service"; done
+```
