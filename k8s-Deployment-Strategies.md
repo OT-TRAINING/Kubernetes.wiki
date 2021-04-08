@@ -1,5 +1,5 @@
 # Kubernetes Deployment Strategies LAB
-## >  Prerequisites
+>##  Prerequisites
 * Minikube (if you don't have any cloud access)
 * helm (version 3 and above)
 Before performing direct deployments first we will set up Prometheus and grafana so that we can monitor what's happening as well as from visuals we will be having a clear idea of Deployment Strategies.
@@ -220,6 +220,6 @@ $ while sleep 0.1; do curl "$service"; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 2.
 
-> from the visuals you will see a small downtime when switching the application from version(v1) to v2.
+> ****from the visuals you will see a small downtime when switching the application from version(v1) to v2.
 
 
