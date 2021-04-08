@@ -49,7 +49,7 @@ Access: Server
 
 Save and test the connection established in grafana.
 
-**8. Now Click on the Deployment you want to perform you will be redirected to its steps page**
+**8. Now Click on the Deployment you want to perform and you will be redirected to its steps page**
 * [Recreate Deployment](https://github.com/OT-TRAINING/Kubernetes/wiki/Recreate-Deployment)
 * [Ramped(Rolling-Update) Deployment](https://github.com/OT-TRAINING/Kubernetes/wiki/Ramped(Rolling-Update)-Deployment)
 * [Blue-Green Deployment](https://github.com/OT-TRAINING/Kubernetes/wiki/Blue-Green-Deployment)
