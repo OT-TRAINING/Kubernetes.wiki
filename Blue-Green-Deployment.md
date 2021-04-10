@@ -52,3 +52,9 @@ $ while sleep 0.1; do curl "$service"; done
 8. (optional) Similarly if in case we found there is any issue with my-app-v2 we can easily roll back to v1
 
 `kubectl patch service my-app-green -p '{"spec":{"selector":{"version":"v1.0.0"}}}'`
+
+9. To clean up trigger the following
+
+`kubectl delete rs my-app-v1 my-app-v2 `
+
+`kubectl delete svc my-app-blue my-app-green `
