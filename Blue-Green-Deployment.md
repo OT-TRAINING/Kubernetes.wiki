@@ -38,4 +38,4 @@ Via grafana, You should be able to see that data is being routed to v2 applicati
 
 Similarly if in case we found there is any issue with my-app-v2 we can easily roll back to v1
 
-`kubectl patch service my-app-green -p '{"spec":{"selector":{"version":"v2.0.0"}}}'`
+`kubectl patch service my-app-green -p '{"spec":{"selector":{"version":"v1.0.0"}}}'`
