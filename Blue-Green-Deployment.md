@@ -6,6 +6,8 @@ Start with deploying a Green service.
 
 `./deploy-green.sh`
 
+[[images/deployment-strategies/blue-green/1.png]]
+
 Test it by 
 
 ```
@@ -13,10 +15,12 @@ $ service=$(minikube service my-app-green --url)
 $ while sleep 0.1; do curl "$service"; done
 ```
 
+[[images/deployment-strategies/blue-green/2.png]]
+
 Via grafana, You should be able to see that data is being routed to v1 application.
 
 
-Deploy Blue Service
+now Deploy Blue Service
 
 `./deploy-blue.sh`
 
