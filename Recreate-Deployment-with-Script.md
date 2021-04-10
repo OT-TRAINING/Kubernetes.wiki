@@ -48,3 +48,10 @@ sum(http_requests_total{app="my-app"}) by (version)
 9. Now to your grafana dashboard and see the generated visuals
 
 [[recreate-deployment/5.png]]
+
+10. Cleanup steps
+
+```
+$ kubectl delete rs my-app
+$ kubectl delete svc my-app
+```
