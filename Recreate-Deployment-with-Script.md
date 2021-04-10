@@ -45,7 +45,7 @@ sum(http_requests_total{app="my-app"}) by (version)
 
 [[recreate-deployment/8.png]]
 
-9. Now to your grafana dashboard and see the generated visuals
+9. Now go to your grafana dashboard and see the generated visuals
 
 [[recreate-deployment/5.png]]
 
