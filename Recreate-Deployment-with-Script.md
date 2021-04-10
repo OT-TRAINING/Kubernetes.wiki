@@ -19,7 +19,7 @@ $ while sleep 0.1; do curl "$service"; done
 ```
 [[recreate-deployment/6.png]]
 
-Via grafana, You should be able to see that data is being routed to v1 application.
+* Via grafana, You should be able to see that data is being routed to v1 application.
 Query for viewing the visuals in grafana 
 ```
 sum(http_requests_total{app="my-app"}) by (version)
