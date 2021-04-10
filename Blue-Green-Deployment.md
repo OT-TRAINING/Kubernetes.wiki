@@ -1,1 +1,32 @@
 ## Blue-Green Deployment
+
+Make sure all the previous replica-set and services are deleted.
+
+Start with deploying a Green service. 
+
+`./deploy-green.sh`
+
+Test it by 
+`$ service=$(minikube service my-app-green --url)
+$ while sleep 0.1; do curl "$service"; done`
+
+
+Via grafana, You should be able to see that data is being routed to v1 application.
+
+
+Deploy Blue Service
+`./deploy-blue.sh`
+
+Test it by 
+`curl $(minikube service my-app-blue --url)`
+
+Since now we know that blue or my-app-v2 is working as expected, we will point our `my-app-green` service to my-app-v2
+
+`kubectl patch service my-app-green -p '{"spec":{"selector":{"version":"v2.0.0"}}}'`
+
+
+Via grafana, You should be able to see that data is being routed to v2 application.
+
+
+Similarly if in case we there is a issue with my-app-v2 we can easily roll back to v1
+`kubectl patch service my-app-green -p '{"spec":{"selector":{"version":"v2.0.0"}}}'`
