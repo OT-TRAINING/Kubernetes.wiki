@@ -8,9 +8,9 @@ Start with deploying a Green service.
 
 Test it by 
 
-`$ service=$(minikube service my-app-green --url)
+```$ service=$(minikube service my-app-green --url)
 
-$ while sleep 0.1; do curl "$service"; done`
+$ while sleep 0.1; do curl "$service"; done```
 
 
 Via grafana, You should be able to see that data is being routed to v1 application.
