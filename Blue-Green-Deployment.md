@@ -7,6 +7,7 @@ Start with deploying a Green service.
 `./deploy-green.sh`
 
 Test it by 
+
 `$ service=$(minikube service my-app-green --url)
 $ while sleep 0.1; do curl "$service"; done`
 
