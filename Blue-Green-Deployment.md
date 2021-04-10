@@ -12,7 +12,6 @@ Test it by
 
 $ while sleep 0.1; do curl "$service"; done```
 
-
 Via grafana, You should be able to see that data is being routed to v1 application.
 
 
