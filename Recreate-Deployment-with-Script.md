@@ -3,7 +3,10 @@
 Make sure all the previous replica-set and services are deleted.
 
 1. Start with deploying ReplicaSet for version 1 and its service.
- Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system .
+ Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
+
+link: https://github.com/OT-TRAINING/Kubernetes
+
 `./recreate.sh`
 
 2. It will create ReplicaSet for Version 1 and its Service and Once all the Replicas of version 1 are ready it will show you the current ReplicaSet host and its version.
