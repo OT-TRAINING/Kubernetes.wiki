@@ -19,7 +19,7 @@ link: https://github.com/OT-TRAINING/Kubernetes
 
 3. Test the ReplicaSet progress by hitting a URL loop
 ```
-$ service=$(minikube service my-app-green --url)
+$ service=$(minikube service my-app --url)
 $ while sleep 0.1; do curl "$service"; done
 ```
 [[rolling-deployment/3.png]]
