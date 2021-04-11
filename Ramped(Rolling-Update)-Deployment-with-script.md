@@ -5,6 +5,11 @@ Make sure all the previous replica-set and services are deleted.
 1. Start with deploying ReplicaSet for version 1 and ReplicaSet for version 2 and its service.
 Initially, the Replica count for version 1 will be 5, and version 2 will be 0.
 
+>Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
+link: https://github.com/OT-TRAINING/Kubernetes
+
+`./recreate.sh`
+
 `./rolling.sh`
 
 [[rolling-deployment/1.png]]
