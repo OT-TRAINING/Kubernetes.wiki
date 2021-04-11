@@ -40,8 +40,8 @@ $ minikube service grafana -n monitoring
  Setup your account according to your preference.
 
 >Initial Username and password for grafana
-Username - admin
-password - admin
+* Username - admin
+* password - admin
 
 **7. Inside Grafana you have to configure Prometheus as its data sources so for that you need to follow the below steps:**
 ```
