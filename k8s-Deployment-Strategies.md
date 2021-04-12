@@ -3,6 +3,12 @@
 * Minikube (if you don't have any cloud access)
 * helm (version 3 and above)
 Before performing direct deployments first we will set up Prometheus and grafana so that we can monitor what's happening as well as from visuals we will be having a clear idea of Deployment Strategies.
+* helm installation
+```
+$ curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3
+$ chmod 700 get_helm.sh
+$ ./get_helm.sh
+```
 
 
 **1. Add helm table repo**
