@@ -1,4 +1,4 @@
-## 1. Ramped(Rolling-Update) Deployment
+## 1. Ramped(Rolling-Update) Deployment with manifest
 
 We will work with 2 deployment files with different application versions (V1 & V2)
 
