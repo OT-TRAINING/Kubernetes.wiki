@@ -1,4 +1,4 @@
-## 1. Recreate Deployment
+## 1. Recreate Deployment with manifest
 
 We will work with 2 deployment files with different application versions (V1 & V2)
 
