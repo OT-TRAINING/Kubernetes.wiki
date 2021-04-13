@@ -3,7 +3,7 @@
 ### 1. kubectl client should be installed
 
 * Install and Set Up kubectl on Linux
-> https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+> https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-using-native-package-management
 
 * Install and Set Up kubectl on macOS
 > https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/
