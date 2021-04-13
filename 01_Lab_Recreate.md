@@ -78,15 +78,10 @@ $ kubectl get pods
 ```
 
 * if the pods are up and running test the deployment is successful or not
-
 ```
-$ curl $(minikube service my-app --url)
-```
-
-* Test the deployment progress by hitting  a URL loop
-```
-$ service=$(minikube service my-app --url)
-$ while sleep 0.1; do curl "$service"; done
+$ kubectl create nginx --image=nginx
+$ kubectl exec -it nginx -- bash 
+$ while sleep 0.1; do curl my-app; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 1.
 
