@@ -51,11 +51,9 @@ $ kubectl config current-context
 $ kubectl create ns team-a
          OR
 $ kubectl create ns team-b
-
 ``` 
 * Make it default namespace so that you don't have to mention namespace while getting your pods and deployments etc.
 
 ```
 $ kubectl config set-context --current --namespace=team-a
-
 ```
