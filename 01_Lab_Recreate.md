@@ -167,6 +167,7 @@ $ while sleep 0.1; do curl "$service"; done
 # 2. Recreate Deployment with Script
 
 Make sure all the previous replica-set and services are deleted.
+>Install jq `sudo apt install jq`
 
 1. Start with deploying ReplicaSet for version 1 and its service.
  >Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
