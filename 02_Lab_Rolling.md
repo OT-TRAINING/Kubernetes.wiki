@@ -75,7 +75,7 @@ $ kubectl get pods
 * if the pods are up and running test the deployment is successful or not
 
 ```
-$ kubectl create nginx --image=nginx
+$ kubectl create deployment nginx --image=nginx
 $ kubectl exec -it nginx -- bash 
 $ while sleep 0.1; do curl my-app; done
 ```
