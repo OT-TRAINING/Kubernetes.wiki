@@ -154,7 +154,7 @@ $ while sleep 0.1; do curl my-app; done
 * See the visuals in grafana as they will be start getting generated for version 2.
 
 > **from the visuals you will see a small downtime when switching the application from version(v1) to v2.**
-#BONUS
+# BONUS
 
 ## 2. Recreate Deployment with Script
 
