@@ -149,8 +149,8 @@ $ curl $(minikube service my-app --url)
 
 * Test the deployment progress by hitting  a URL loop
 ```
-$ service=$(minikube service my-app --url)
-$ while sleep 0.1; do curl "$service"; done
+$ kubectl port-forward service/my-app 30616:80
+$ while sleep 0.1; do curl "localhost:30616"; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 2.
 
