@@ -144,7 +144,8 @@ $ kubectl get pods
 * if the pods are up and running test the deployment is successful or not
 
 ```
-$ curl $(minikube service my-app --url)
+$ kubectl exec -it nginx -- bash 
+$ while sleep 0.1; do curl my-app; done
 ```
 
 * Test the deployment progress by hitting  a URL loop
