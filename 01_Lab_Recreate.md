@@ -175,8 +175,8 @@ link: https://github.com/OT-TRAINING/Kubernetes
 3. Test the ReplicaSet progress by hitting a URL loop
 
 ```
-$ service=$(minikube service my-app --url)
-$ while sleep 0.1; do curl "$service"; done
+$ kubectl port-forward service/my-app 30616:80
+$ while sleep 0.1; do curl "localhost:30616"; done
 ```
 [[recreate-deployment/6.png]]
 
