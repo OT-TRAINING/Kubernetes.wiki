@@ -154,8 +154,8 @@ $ while sleep 0.1; do curl "$service"; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 2.
 
-
-# Rolling Deployment with script
+# BONUS
+## Rolling Deployment with script
 
 Make sure all the previous replica-set and services are deleted.
 
