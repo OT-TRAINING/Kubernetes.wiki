@@ -2,9 +2,9 @@
 
 We will work with 2 deployment files with different application versions (V1 & V2)
 
-* Save the below YAML with the name app-v1.yaml and then apply it
+* Save the below YAML with the name app-v1-deploy.yaml and then apply it
  
-`$ kubectl apply -f app-v1.yaml`
+`$ kubectl apply -f app-v1-deploy.yaml`
 
 ```
 apiVersion: apps/v1
@@ -84,8 +84,8 @@ $ while sleep 0.1; do curl my-app; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 1.
 
-* After 1 minute or 40 seconds apply the second YAML file (app-v2.yaml)
-`$ kubectl apply -f app-v2.yaml`
+* After 1 minute or 40 seconds apply the second YAML file (app-v2-deploy.yaml)
+`$ kubectl apply -f app-v2-deploy.yaml`
 
 ```
 apiVersion: apps/v1
