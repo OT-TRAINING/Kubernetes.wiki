@@ -6,6 +6,12 @@ Make sure all the previous replica-set and services are deleted.
 >Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
 link: https://github.com/OT-TRAINING/Kubernetes
 
+**Remember** to change team name from "team-y" to your team name
+
+` sed -i 's/my-app-team-y/my-app-team-name/g' rs1.yaml rs2.yaml `
+
+`sed -i 's/my-app-team-y/my-app-team-name/g' service-green.yaml service-blue.yaml `
+
 `./deploy-green.sh`
 
 [[images/deployment-strategies/blue-green/1.png]]
@@ -13,8 +19,14 @@ link: https://github.com/OT-TRAINING/Kubernetes
 2. Test it by 
 
 ```
-$ service=$(minikube service my-app-green --url)
-$ while sleep 0.1; do curl "$service"; done
+if the pods are up and running then test the deployment is successful or not
+
+Hit the loop in the backend
+
+$ kubectl create deployment nginx --image=nginx
+$ kubectl exec -it nginx -- bash 
+$ while sleep 0.1; do curl my-app-green ; done
+
 ```
 
 [[images/deployment-strategies/blue-green/2.png]]
@@ -33,7 +45,10 @@ $ while sleep 0.1; do curl "$service"; done
 
 5. Test it by 
 
-`curl $(minikube service my-app-blue --url)`
+`$ kubectl exec -it nginx -- bash `
+`$ while sleep 0.1; do curl my-app-blue ; done`
+
+#`curl $(minikube service my-app-blue --url)`
 
 
 [[images/deployment-strategies/blue-green/5.png]]
@@ -56,6 +71,8 @@ $ while sleep 0.1; do curl "$service"; done
 `kubectl patch service my-app-green -p '{"spec":{"selector":{"version":"v1.0.0"}}}'`
 
 9. To clean up trigger the following
+
+`./tear_down.sh `
 
 `kubectl delete rs my-app-v1 my-app-v2 `
 
