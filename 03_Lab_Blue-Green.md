@@ -6,6 +6,13 @@ Make sure all the previous replica-set and services are deleted.
 >Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
 link: https://github.com/OT-TRAINING/Kubernetes
 
+```
+$ git clone https://github.com/OT-TRAINING/Kubernetes.git
+$ cd deployment-strategies/
+$ cd blue-green/
+```
+
+
 **Remember** to change team name from "team-y" to your team name
 
 ` sed -i 's/my-app-team-y/my-app-team-name/g' rs1.yaml rs2.yaml `
