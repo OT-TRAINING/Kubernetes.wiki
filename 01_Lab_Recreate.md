@@ -22,11 +22,11 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      app: my-app
+      app: my-app-team-z
   template:
     metadata:
       labels:
-        app: my-app
+        app: my-app-team-z
         version: v1.0.0
       annotations:
         prometheus.io/scrape: "true"
@@ -60,7 +60,7 @@ kind: Service
 metadata:
   name: my-app
   labels:
-    app: my-app
+    app: my-app-team-z
 spec:
   type: NodePort
   ports:
@@ -68,7 +68,7 @@ spec:
     port: 80
     targetPort: http
   selector:
-    app: my-app
+    app: my-app-team-z
 
 ```
 * Now see the pods are running or not
