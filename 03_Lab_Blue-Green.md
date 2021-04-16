@@ -16,10 +16,16 @@ link: https://github.com/OT-TRAINING/Kubernetes
 
 [[images/deployment-strategies/blue-green/1.png]]
 
-2. Test it by 
+2. Testing
+
+* Now see the pods are running or not
 
 ```
-if the pods are up and running then test the deployment is successful or not
+$ kubectl get pods
+``` 
+
+```
+Test if the pods are up and running  and then test the deployment is successful or not
 
 Hit the loop in the backend
 
