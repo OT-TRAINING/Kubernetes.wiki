@@ -13,6 +13,14 @@ link: https://github.com/OT-TRAINING/Kubernetes
 2. Test it by 
 
 ```
+if the pods are up and running then test the deployment is successful or not
+
+Hit the loop in the backend
+
+$ kubectl create deployment nginx --image=nginx
+$ kubectl exec -it nginx -- bash 
+$ while sleep 0.1; do curl my-app-green ; done
+
 $ service=$(minikube service my-app-green --url)
 $ while sleep 0.1; do curl "$service"; done
 ```
