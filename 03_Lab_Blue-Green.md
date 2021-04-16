@@ -38,6 +38,7 @@ $ while sleep 0.1; do curl my-app-green ; done
 [[images/deployment-strategies/blue-green/4.png]]
 
 5. Test it by 
+
 $ kubectl exec -it nginx -- bash 
 $ while sleep 0.1; do curl my-app-blue ; done
 
