@@ -84,6 +84,14 @@ $ while sleep 0.1; do curl my-app; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 1.
 
+```
+http://grafana-lab.mygurukulam.org/login
+```
+Username and password for grafana is 
+
+> Username: admin   
+> Password: admin@123
+
 * After 1 minute or 40 seconds apply the second YAML file (app-v2-deploy.yaml)
 `$ kubectl apply -f app-v2-deploy.yaml`
 
@@ -141,13 +149,15 @@ $ kubectl get pods
 ```
 
 * if the pods are up and running test the deployment is successful or not
-
+> Hit the loop in the backend
 ```
-$ kubectl create deployment nginx --image=nginx
-$ kubectl exec -it nginx -- bash
+$ kubectl exec -it nginx -- bash 
 $ while sleep 0.1; do curl my-app; done
 ```
+
 * See the visuals in grafana as they will be start getting generated for version 2.
+
+[[rolling-deployment/RR101.png]]
 
 > **from the visuals you will see a small downtime when switching the application from version(v1) to v2.**
 # BONUS
@@ -155,58 +165,22 @@ $ while sleep 0.1; do curl my-app; done
 ## 2. Recreate Deployment with Script
 
 Make sure all the previous replica-set and services are deleted.
->Install jq `sudo apt install jq`
+Basically we have divided our script into steps.
 
-1. Start with deploying ReplicaSet for version 1 and its service.
- >Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
-link: https://github.com/OT-TRAINING/Kubernetes
+* make initialSetup
+  * Applying rs1.yaml , rs2.yaml and service.yaml 
+    * [[recreate-deployment/RR102.png]]
 
-`./recreate.sh`
-
-2. It will create ReplicaSet for Version 1 and its Service and Once all the Replicas of version 1 are ready it will show you the current ReplicaSet host and its version.
-
-[[recreate-deployment/1.png]]
+* make deployment
+  * Scaling down rs1.yaml to zero and scaling up rs2.yaml to five.
+    * [[recreate-deployment/RR103.png]]
 
 
-3. Test the ReplicaSet progress by hitting a URL loop
-
-```
-$ kubectl port-forward service/my-app 30616:80
-$ while sleep 0.1; do curl "localhost:30616"; done
-```
-[[recreate-deployment/6.png]]
-
-* Via grafana, You should be able to see that data is being routed to v1 application.
-Query for viewing the visuals in grafana 
+* make rollback
+  * Scaling down rs2.yaml to zero and scaling up rs1.yaml to five.
+    * [[recreate-deployment/RR104.png]]
 
 
-4. Now For switching from version1 to version2 to you have scale the Replicaset and for that you have to press 'y'
-
-[[recreate-deployment/2.png]]
-
-5. It will start to scale down the replicaset of v1 to 0 and then it will apply the replicaset for version 2 
-
-[[recreate-deployment/3.png]]
-
-6. Once done it will show you the current ReplicaSet host and its version.
-
-[[recreate-deployment/4.png]]
-
-7. In between switching the version 1 to version 2 you will observe a downtime in your terminal like below
-
-[[recreate-deployment/7.png]]
-
-8. And after some time you will see your version 2 is up and running
-
-[[recreate-deployment/8.png]]
-
-9. Now go to your grafana dashboard and see the generated visuals
-
-[[recreate-deployment/5.png]]
-
-10. Cleanup steps
-
-```
-$ kubectl delete rs my-app
-$ kubectl delete svc my-app
-```
+* make tearDown
+  * deleting rs1.yaml, rs2.yaml and service.yaml
+    * [[recreate-deployment/RR105.png]]

@@ -17,11 +17,11 @@ spec:
   replicas: 10
   selector:
     matchLabels:
-      app: my-app
+      app: my-app-team-z
   template:
     metadata:
       labels:
-        app: my-app
+        app: my-app-team-z
         version: v1.0.0
       annotations:
         prometheus.io/scrape: "true"
@@ -55,7 +55,7 @@ kind: Service
 metadata:
   name: my-app
   labels:
-    app: my-app
+    app: my-app-team-z
 spec:
   type: NodePort
   ports:
@@ -63,17 +63,19 @@ spec:
     port: 80
     targetPort: http
   selector:
-    app: my-app
+    app: my-app-team-z
 
 ```
+**Remember** to change team name from "team-z" to your team name
 * Now see the pods are running or not
+
 
 ```
 $ kubectl get pods
 ```
 
-* if the pods are up and running test the deployment is successful or not
-
+* if the pods are up and running then test the deployment is successful or not
+> Hit the loop in the backend
 ```
 $ kubectl create deployment nginx --image=nginx
 $ kubectl exec -it nginx -- bash 
@@ -81,7 +83,16 @@ $ while sleep 0.1; do curl my-app; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 1.
 
+```
+http://grafana-lab.mygurukulam.org/login
+```
+Username and password for grafana is 
+
+> Username: admin   
+> Password: admin@123
+
 * After 1 minute or 40 seconds apply the second YAML file (app-v2.yaml)
+
 `$ kubectl apply -f app-v2.yaml`
 
 ```
@@ -100,11 +111,11 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: my-app
+      app: my-app-team-z
   template:
     metadata:
       labels:
-        app: my-app
+        app: my-app-team-z
         version: v2.0.0
       annotations:
         prometheus.io/scrape: "true"
@@ -142,80 +153,38 @@ $ kubectl get pods
 ```
 
 * if the pods are up and running test the deployment is successful or not
-
+> Hit the loop in the backend
 ```
 $ kubectl exec -it nginx -- bash 
 $ while sleep 0.1; do curl my-app; done
 ```
 
-* Test the deployment progress by hitting  a URL loop
-```
-$ kubectl port-forward service/my-app 30616:80
-$ while sleep 0.1; do curl "localhost:30616"; done
-```
 * See the visuals in grafana as they will be start getting generated for version 2.
+
+[[rolling-deployment/GR101.png]]
 
 # BONUS
 ## Rolling Deployment with script
 
 Make sure all the previous replica-set and services are deleted.
+Basically we have divided our script into steps.
 
-1. Start with deploying ReplicaSet for version 1 and ReplicaSet for version 2 and its service.
-Initially, the Replica count for version 1 will be 5, and version 2 will be 0.
+* make initialSetup
+  * Applying rs1.yaml , rs2.yaml and service.yaml 
+    * [[rolling-deployment/GR102.png]]
 
->Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
-link: https://github.com/OT-TRAINING/Kubernetes
+* make deployment
+  * Scaling down rs1.yaml one by one along with scaling up rs2.yaml one by one
+    * [[rolling-deployment/GR103.png]]
 
+    * [[rolling-deployment/GR104.png]]
 
-`./rolling.sh`
+* make rollback
+  * scaling up rs1.yaml one by one along with scaling down rs2.yaml one by one
+    * [[rolling-deployment/GR105.png]]
 
-[[rolling-deployment/1.png]]
+    * [[rolling-deployment/GR106.png]]
 
-2. It will create ReplicaSet for Version 1 as well as Replicaset for version 2 and its Service and Once all the Replicas of version 1 are ready it will show you the current ReplicaSet host and its version.
-
-[[rolling-deployment/2.png]]
-
-3. Test the ReplicaSet progress by hitting a URL loop
-```
-$ service=$(minikube service my-app --url)
-$ while sleep 0.1; do curl "$service"; done
-```
-[[rolling-deployment/3.png]]
-
-4. Via grafana, You should be able to see that data is being routed to v1 application. Query for viewing the visuals in grafana
-
-```
-sum(http_requests_total{app="my-app"}) by (version)
-```
-
-5. When the visuals for version 1 start getting generated then after some time  scale-up version 2 and scale down version 1 so that we can switch to version 2 and for that type 'y'
-
-[[rolling-deployment/2.png]]
-
-6. You will see that replicaset version 2 is scaling up and replicaset version 2 is scaling down.
-
-[[rolling-deployment/6.png]]
-[[rolling-deployment/7.png]]
-[[rolling-deployment/8.png]]
-[[rolling-deployment/9.png]]
-
-7. In between the sixth step see that it will randomly start hitting on version 1 and version 2 URL
-
-[[rolling-deployment/4.png]]
-
-
-8. Finally you can see that version 1 scales down to zero and version 2 have all the traffic.
-[[rolling-deployment/5.png]]
-
-
-
-9. Now go to your grafana dashboard and see the generated visuals
-
-[[rolling-deployment/10.png]]
-
-10. Cleanup steps
-```
-$ kubectl delete rs my-app-v1
-$ kubectl delete rs my-app-v2
-$ kubectl delete svc my-app
-```
+* make tearDown
+  * deleting rs1.yaml, rs2.yaml and service.yaml
+    * [[rolling-deployment/GR107.png]]

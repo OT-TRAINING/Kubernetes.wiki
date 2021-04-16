@@ -36,3 +36,9 @@ $ kubectl create ns team-b
 ```
 $ kubectl config set-context --current --namespace=team-a
 ```
+
+### 4. Install jq
+
+```
+sudo apt install jq
+```
