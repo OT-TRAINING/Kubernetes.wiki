@@ -15,9 +15,6 @@ metadata:
     app: my-app
 spec:
   replicas: 3
-  selector:
-    matchLabels:
-      app: my-app
   strategy:
     type: Recreate
   selector:
@@ -101,16 +98,13 @@ spec:
   replicas: 3
   selector:
     matchLabels:
-      app: my-app
+      app: my-app-team-z
   strategy:
     type: Recreate
-  selector:
-    matchLabels:
-      app: my-app
   template:
     metadata:
       labels:
-        app: my-app
+        app: my-app-team-z
         version: v2.0.0
       annotations:
         prometheus.io/scrape: "true"
