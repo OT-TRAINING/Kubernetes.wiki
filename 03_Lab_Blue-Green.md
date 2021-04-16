@@ -7,7 +7,9 @@ Make sure all the previous replica-set and services are deleted.
 link: https://github.com/OT-TRAINING/Kubernetes
 
 **Remember** to change team name from "team-y" to your team name
+
 ` sed -i 's/my-app-team-y/my-app-team-name/g' rs1.yaml `
+
 `sed -i 's/my-app-team-y/my-app-team-name/g' service-green.yaml `
 
 `./deploy-green.sh`
