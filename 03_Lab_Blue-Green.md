@@ -77,6 +77,9 @@ $ while sleep 0.1; do curl my-app-green ; done
 
 `kubectl patch service my-app-green -p '{"spec":{"selector":{"version":"v1.0.0"}}}'`
 
+` OR `
+` ./rollback.sh `
+
 9. To clean up trigger the following
 
 `./tear_down.sh `
