@@ -53,7 +53,7 @@ $ while sleep 0.1; do curl my-app-green ; done
 
 `$ kubectl exec -it nginx -- bash `
 
-`$ while sleep 0.1; do curl my-app-blue ; done`
+`$ curl my-app-blue `
 
 
 
