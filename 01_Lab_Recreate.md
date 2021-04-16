@@ -72,7 +72,7 @@ spec:
 
 ```
 
-**Remember to change team name from "team-z" to your team name**
+**Remember** to change team name from "team-z" to your team name
 * Now see the pods are running or not
 
 ```
