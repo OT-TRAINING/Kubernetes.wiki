@@ -165,6 +165,16 @@ $ while sleep 0.1; do curl my-app; done
 ## 2. Recreate Deployment with Script
 
 Make sure all the previous replica-set and services are deleted.
+
+> For performing the script you need to clone the repository 
+```
+$ git clone https://github.com/OT-TRAINING/Kubernetes.git
+$ cd deployment-strategies/
+$ cd recreate/
+```
+
+
+
 Basically we have divided our script into steps.
 
 * make initialSetup
