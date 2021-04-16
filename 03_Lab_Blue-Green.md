@@ -39,8 +39,8 @@ $ while sleep 0.1; do curl my-app-green ; done
 
 5. Test it by 
 
-$` kubectl exec -it nginx -- bash 
-$ while sleep 0.1; do curl my-app-blue ; done`
+`$ kubectl exec -it nginx -- bash `
+`$ while sleep 0.1; do curl my-app-blue ; done`
 
 #`curl $(minikube service my-app-blue --url)`
 
