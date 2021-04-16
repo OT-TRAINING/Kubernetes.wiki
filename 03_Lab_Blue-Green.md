@@ -24,10 +24,10 @@ link: https://github.com/OT-TRAINING/Kubernetes
 $ kubectl get pods
 ``` 
 
-```
-Test if the pods are up and running  and then test the deployment is successful or not
 
-Hit the loop in the backend
+* if the pods are up and running then test the deployment is successful or not
+> Hit the loop in the backend
+```
 
 $ kubectl create deployment nginx --image=nginx
 $ kubectl exec -it nginx -- bash 
