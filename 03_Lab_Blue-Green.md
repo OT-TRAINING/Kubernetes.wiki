@@ -3,7 +3,7 @@
 Make sure all the previous replica-set and services are deleted.
 
 1. Start with deploying a Green service. 
->Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system.
+>Go inside code click on deployment strategies directory and under this folder you will find all deployment strategies directories clone them in your local system and take a pull from sandy branch.
 link: https://github.com/OT-TRAINING/Kubernetes
 
 ```
