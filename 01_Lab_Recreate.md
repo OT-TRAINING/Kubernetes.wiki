@@ -6,9 +6,9 @@ We will work with 2 deployment files with different application versions (V1 & V
  
 **Remember** to change team name from "team-z" to your team name
 
-` sed -i 's/my-app-team-z/my-app-team-name/g' rs1.yaml rs2.yaml `
+` sed -i 's/my-app-team-z/my-app-team-name/g' app-v1-deploy.yaml `
 
-`sed -i 's/my-app-team-z/my-app-team-name/g' service-green.yaml service-blue.yaml `
+`sed -i 's/my-app-team-z/my-app-team-name/g' app-v2-deploy.yaml `
 
 `$ kubectl apply -f app-v1-deploy.yaml`
 
