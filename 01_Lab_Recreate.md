@@ -85,7 +85,7 @@ $ kubectl get pods
 * if the pods are up and running test the deployment is successful or not
 ```
 $ kubectl create deployment nginx --image nginx
-$ kubectl exec -it nginx -- bash 
+$ kubectl exec -it nginx_POD -- bash 
 $ while sleep 0.1; do curl my-app; done
 ```
 * See the visuals in grafana as they will be start getting generated for version 1.
