@@ -172,7 +172,7 @@ $ while sleep 0.1; do curl my-app; done
 
 Make sure all the previous replica-set and services are deleted.
 
-> For performing the script you need to clone the repository 
+> For performing the script you need to clone the repository  and take a pull from sandy branch
 ```
 $ git clone https://github.com/OT-TRAINING/Kubernetes.git
 $ cd deployment-strategies/
