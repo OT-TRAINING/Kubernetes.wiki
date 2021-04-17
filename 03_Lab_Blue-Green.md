@@ -45,6 +45,15 @@ $ while sleep 0.1; do curl my-app-green ; done
 [[images/deployment-strategies/blue-green/2.png]]
 
 3. Via grafana, You should be able to see that data is being routed to v1 application.
+* See the visuals in grafana as they will be start getting generated for version 1.
+
+
+[http://grafana-lab.mygurukulam.org/login](http://grafana-lab.mygurukulam.org/login)
+
+Username and password for grafana is 
+
+> Username: admin   
+> Password: admin@123
 
 
 [[images/deployment-strategies/blue-green/3.png]]
