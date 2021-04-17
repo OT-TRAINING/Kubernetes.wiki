@@ -91,7 +91,7 @@ $ while sleep 0.1; do curl my-app; done
 * See the visuals in grafana as they will be start getting generated for version 1.
 
 ```
-http://grafana-lab.mygurukulam.org/login
+[http://grafana-lab.mygurukulam.org/login](http://grafana-lab.mygurukulam.org/login)
 ```
 Username and password for grafana is 
 
